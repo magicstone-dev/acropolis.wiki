@@ -35,7 +35,11 @@ The image lines inside the web, sidekiq and streaming services should look like,
 
 Get sha256 hash necessary to pull an image:
 
-`docker inspect --format='{{index .RepoDigests 0}}' <10 char IMAGE ID from docker image list>` 
+`docker images --digests`
+
+or
+
+`docker inspect --format='{{index .RepoDigests 0}}' <IMAGE ID>` 
 
 **Prune dangling images**
 ```
