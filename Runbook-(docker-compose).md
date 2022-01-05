@@ -35,52 +35,59 @@ The image lines inside the web, sidekiq and streaming services should look like,
 
 Get sha256 hash necessary to pull an image:
 
-`docker images --digests`
+    docker images --digests
 
 or
 
-`docker inspect --format='{{index .RepoDigests 0}}' <IMAGE ID>` 
+    docker inspect --format='{{index .RepoDigests 0}}' <IMAGE ID>` 
 
 **Prune dangling images**
-```
-docker image prune -f
-```
+
+    docker image prune -f
+
 
 **Restart one or more services**
 
-`docker-compose restart sidekiq`
+    docker-compose restart sidekiq
 
 **Recompile assets (for ui changes)**
 
-`docker-compose run --rm unicorn bin/rake assets:precompile`
+    docker-compose run --rm unicorn bin/rake assets:precompile
 
 **View logs of a service**
 
-`docker logs diaspora_sidekiq`
+    docker logs diaspora_sidekiq
 
 **Get shell to run bundle-based commands**
-```
-docker ps   # find the id of diaspora_sidekiq or unicorn 
-docker exec -it <container_id> bash
-```
 
-**Database examination**
-```
-docker ps
-docker exec -it {CONTAINER ID of diaspora_postgres} bash
-su - postgres
-psql -U diaspora diaspora_production
-```
+    docker ps   # find the id of diaspora_sidekiq or unicorn 
+    docker exec -it <container_id> bash
+
+
+### Database / PostgreSQL
+
+**Access the database**
+
+    docker ps
+    docker exec -it {CONTAINER ID of diaspora_postgres} bash
+    su - postgres
+    psql -U diaspora diaspora_production
+
+
+**Useful Queries**
+
+Get count of accounts older than a week that only logged in once.
+
+    SELECT count(1) FROM users WHERE sign_in_count=1 AND last_seen+'1 day'::INTERVAL < NOW();
 
 **Postgres cheatsheet**	
-```
-\l        		# show databases
-\c diaspora_production	# use database
-\dt      		# show tables
-```
+
+    \l        		# show databases
+    \c diaspora_production	# use database
+    \dt     		# show tables
 
 
-**Non-docker database access**
-```
-sudo -u postgres psql diaspora_production
-```
+**Access db on non-docker pod**
+
+    sudo -u postgres psql diaspora_production
+
