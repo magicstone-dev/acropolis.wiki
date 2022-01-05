@@ -66,8 +66,21 @@ docker exec -it <container_id> bash
 
 **Database examination**
 ```
-sudo -u postgres psql diaspora_production	
+docker ps
+docker exec -it {CONTAINER ID of diaspora_postgres} bash
+su - postgres
+psql -U diaspora diaspora_production
+```
+
+**Postgres cheatsheet**	
+```
 \l        		# show databases
 \c diaspora_production	# use database
 \dt      		# show tables
+```
+
+
+**Non-docker database access**
+```
+sudo -u postgres psql diaspora_production
 ```
